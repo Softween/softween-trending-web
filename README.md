@@ -22,8 +22,10 @@ Public Turkish website showing GitHub Trending repositories with AI-powered summ
 npm install          # Install dependencies
 npm run dev          # Local dev server
 npm run build        # Production build
-npm run deploy       # Build + deploy to Cloudflare Pages
+npm run deploy       # Build + deploy to Cloudflare Pages by hand
 ```
+
+A push to `main` builds and deploys the site (`.github/workflows/deploy.yml`).
 
 ## Data Flow
 
@@ -31,10 +33,10 @@ The `softween-trending-mailer` Worker runs a daily cron, scrapes GitHub Trending
 
 ## Setup
 
-1. `cp .dev.vars.example .dev.vars` (web için app secret'ı yok; D1 binding yeterli).
+1. `cp .dev.vars.example .dev.vars` (sayfalar için D1 binding yeterli; iki değer yalnız e-posta aboneliği içindir).
 2. `npm install`
 3. `npm run dev`
 
 ## Contributing
 
-Issue / PR açabilirsin. Yeni kullanıcı-görünür string eklerken TR + EN (`src/lib/i18n.ts`).
+Issue / PR açabilirsin. Metinler Türkçe olarak sayfa ve bileşenlerin içinde durur; tek İngilizce sayfa `src/pages/en/index.astro`.
