@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { getRepoByName } from '../../../../lib/db';
 
 export const GET: APIRoute = async ({ params, locals }) => {
   const { owner, name } = params;
@@ -6,19 +7,12 @@ export const GET: APIRoute = async ({ params, locals }) => {
 
   const db = (locals as any).runtime.env.DB as D1Database;
 
-  // Query repo from DB
-  const repo = await db
-    .prepare('SELECT * FROM trending_repos WHERE owner = ? AND name = ? ORDER BY created_at DESC LIMIT 1')
-    .bind(owner, name)
-    .first<Record<string, any>>();
+  const repo = await getRepoByName(db, owner, name);
 
   if (!repo) return new Response('Not found', { status: 404 });
 
-  let summary = '';
-  try {
-    const parsed = JSON.parse(repo.ai_summary || '{}');
-    summary = (parsed.summary || '').substring(0, 120);
-  } catch { /* */ }
+  const analysis = repo.parsedSummary?.targetAudience ? repo.parsedSummary.summary : repo.description;
+  const summary = (analysis || '').substring(0, 120);
 
   const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
     <rect width="1200" height="630" fill="#0d1117"/>

@@ -16,7 +16,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   try {
     const row = await db.prepare("SELECT count FROM rate_limits WHERE key = ?").bind(rateLimitKey).first<{ count: number }>();
     if (row && row.count >= SUBSCRIBE_LIMIT) {
-      return new Response(JSON.stringify({ error: 'Cok fazla istek gonderdiniz. Lutfen daha sonra tekrar deneyin.' }), {
+      return new Response(JSON.stringify({ error: 'Çok fazla istek gönderdiniz. Lütfen daha sonra tekrar deneyin.' }), {
         status: 429,
         headers: { 'Content-Type': 'application/json', 'Retry-After': String(WINDOW_SECONDS) },
       });
@@ -44,7 +44,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!email || !emailRegex.test(email)) {
-    return new Response(JSON.stringify({ error: 'Gecerli bir email adresi girin.' }), {
+    return new Response(JSON.stringify({ error: 'Geçerli bir email adresi girin.' }), {
       status: 400,
       headers: { 'Content-Type': 'application/json' },
     });
@@ -53,7 +53,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const result = await addSubscriber(db, email, ip);
 
   if (result.status === 'error') {
-    return new Response(JSON.stringify({ error: 'Abonelik kaydedilemedi, lutfen tekrar deneyin.' }), {
+    return new Response(JSON.stringify({ error: 'Abonelik kaydedilemedi, lütfen tekrar deneyin.' }), {
       status: 500,
       headers: { 'Content-Type': 'application/json' },
     });
@@ -74,7 +74,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     }
   }
 
-  return new Response(JSON.stringify({ success: true, message: 'Onay maili gonderdik, lutfen e-posta kutunu kontrol et.' }), {
+  return new Response(JSON.stringify({ success: true, message: 'Onay maili gönderdik, lütfen e-posta kutunu kontrol et.' }), {
     status: 200,
     headers: { 'Content-Type': 'application/json' },
   });

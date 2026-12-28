@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { getLatestSnapshot, getReposBySnapshot } from '../lib/db';
+import { PERIOD_SINCE, getLatestSnapshot, getReposBySnapshot } from '../lib/db';
 import type { ParsedRepo } from '../lib/db';
 
 function escapeXml(str: string): string {
@@ -14,7 +14,7 @@ function escapeXml(str: string): string {
 function buildDescription(repo: ParsedRepo): string {
   const parts: string[] = [];
 
-  if (repo.parsedSummary?.summary) {
+  if (repo.parsedSummary?.targetAudience) {
     parts.push(repo.parsedSummary.summary);
   } else if (repo.description) {
     parts.push(repo.description);
@@ -31,12 +31,7 @@ function buildDescription(repo: ParsedRepo): string {
   parts.push(`Yıldız: ${repo.stars.toLocaleString('tr-TR')}`);
 
   if (repo.period_stars > 0) {
-    const periodLabels: Record<string, string> = {
-      daily: 'bugün',
-      weekly: 'bu hafta',
-      monthly: 'bu ay',
-    };
-    parts.push(`Bu ${periodLabels[repo.period] ?? 'dönemde'} +${repo.period_stars} yeni yıldız`);
+    parts.push(`${PERIOD_SINCE[repo.period] ?? 'bu dönemde'} +${repo.period_stars} yeni yıldız`);
   }
 
   return escapeXml(parts.join(' | '));

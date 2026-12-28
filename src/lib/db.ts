@@ -36,9 +36,15 @@ export interface RepoMetaParsed {
   watchers: number;
 }
 
+/** Part of the template that older rows carry in place of an AI analysis. */
+const LEGACY_FALLBACK_TEXT = 'yildiza ulasarak buyuk ilgi gormus';
+
+export const PERIOD_SINCE: Record<string, string> = { daily: 'bugün', weekly: 'bu hafta', monthly: 'bu ay' };
+
 export interface ParsedRepo extends RepoRow {
   parsedSummary: {
     summary: string;
+    /** Empty when the mailer had no AI analysis; `summary` is then a plain status line. */
     targetAudience: string;
     highlights: string[];
     usageExample?: string;
@@ -48,7 +54,7 @@ export interface ParsedRepo extends RepoRow {
 
 function parseRepo(row: RepoRow): ParsedRepo {
   let parsedSummary = null;
-  if (row.ai_summary) {
+  if (row.ai_summary && !row.ai_summary.includes(LEGACY_FALLBACK_TEXT)) {
     try {
       parsedSummary = JSON.parse(row.ai_summary);
     } catch {
