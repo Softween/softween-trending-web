@@ -21,5 +21,5 @@ npm run deploy       # Build + deploy to Cloudflare Pages
 
 ## Conventions
 
-- Copy is written inline in the pages and components, in Turkish; `src/pages/en/index.astro` is the only English page. Nothing imports `src/lib/i18n.ts`.
+- Pages hold their copy inline, in Turkish; `src/pages/en/index.astro` is the only English page. What both languages share (layout, header, tabs, repo cards, newsletter form, footer) takes its labels from `src/lib/i18n.ts` by the page's path, so a new label there needs `tr` and `en`.
 - `src/pages/api/subscribe.ts` stores the subscriber in D1 and has the mailer send the opt-in mail (`MAILER_CONFIRM_URL`, `CONFIRM_SECRET`; names in `.dev.vars.example`).

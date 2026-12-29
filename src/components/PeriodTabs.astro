@@ -1,4 +1,6 @@
 ---
+import { getLocaleFromUrl, t } from '../lib/i18n';
+
 interface Props {
   current: string;
   baseUrl?: string;
@@ -6,11 +8,12 @@ interface Props {
 }
 
 const { current, baseUrl = '', counts } = Astro.props;
+const locale = getLocaleFromUrl(Astro.url);
 
 const tabs = [
-  { key: 'daily', label: 'Günlük', emoji: '📅', activeClass: 'bg-green-500/15 text-green-400 border-green-500/50 shadow-green-500/10 shadow-sm' },
-  { key: 'weekly', label: 'Haftalık', emoji: '📊', activeClass: 'bg-blue-500/15 text-blue-400 border-blue-500/50 shadow-blue-500/10 shadow-sm' },
-  { key: 'monthly', label: 'Aylık', emoji: '📈', activeClass: 'bg-purple-500/15 text-purple-400 border-purple-500/50 shadow-purple-500/10 shadow-sm' },
+  { key: 'daily', label: t('period.daily', locale), emoji: '📅', activeClass: 'bg-green-500/15 text-green-400 border-green-500/50 shadow-green-500/10 shadow-sm' },
+  { key: 'weekly', label: t('period.weekly', locale), emoji: '📊', activeClass: 'bg-blue-500/15 text-blue-400 border-blue-500/50 shadow-blue-500/10 shadow-sm' },
+  { key: 'monthly', label: t('period.monthly', locale), emoji: '📈', activeClass: 'bg-purple-500/15 text-purple-400 border-purple-500/50 shadow-purple-500/10 shadow-sm' },
 ];
 ---
 <div class="flex flex-wrap gap-2 mb-6">
@@ -29,7 +32,7 @@ const tabs = [
         <span>{tab.label}</span>
         {count !== undefined && (
           <span class={`text-xs px-1.5 py-0.5 rounded-full ${
-            current === tab.key ? 'bg-white/10' : 'bg-[#30363d]'
+            current === tab.key ? 'bg-white/5' : 'bg-[#30363d] text-[#c9d1d9]'
           }`}>{count}</span>
         )}
       </a>

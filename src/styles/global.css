@@ -10,8 +10,8 @@ body.light-theme {
   background-color: #ffffff;
   color: #1f2328;
   --color-green-400: #116329;
-  --color-blue-300: #0969da;
-  --color-blue-400: #0969da;
+  --color-blue-300: #0550ae;
+  --color-blue-400: #0550ae;
   --color-purple-400: #6639ba;
   --color-yellow-400: #7d4e00;
   --color-yellow-500: #7d4e00;
@@ -83,8 +83,7 @@ body.light-theme .hover\:text-\[\#e6edf3\]:hover {
 }
 
 body.light-theme .text-\[\#7d8590\],
-body.light-theme .text-\[\#8b949e\],
-body.light-theme .text-\[\#484f58\] {
+body.light-theme .text-\[\#8b949e\] {
   color: #59636e;
 }
 
@@ -93,7 +92,7 @@ body.light-theme .text-\[\#a5d6ff\],
 body.light-theme .hover\:text-\[\#58a6ff\]:hover,
 body.light-theme .hover\:text-\[\#79c0ff\]:hover,
 body.light-theme .group:hover .group-hover\:text-\[\#58a6ff\] {
-  color: #0969da;
+  color: #0550ae;
 }
 
 body.light-theme .text-\[\#3fb950\] {
