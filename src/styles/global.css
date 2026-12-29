@@ -5,9 +5,18 @@ body {
   color: #e6edf3;
 }
 
+/* Light theme. In a class selector the "#" needs a backslash too, else the browser drops the rule. */
 body.light-theme {
   background-color: #ffffff;
   color: #1f2328;
+  --color-green-400: #116329;
+  --color-blue-300: #0969da;
+  --color-blue-400: #0969da;
+  --color-purple-400: #6639ba;
+  --color-yellow-400: #7d4e00;
+  --color-yellow-500: #7d4e00;
+  --color-red-400: #d1242f;
+  --color-orange-400: #953800;
 }
 
 body.light-theme header,
@@ -17,31 +26,80 @@ body.light-theme footer {
 }
 
 body.light-theme article,
-body.light-theme .bg-\[#161b22\] {
+body.light-theme .bg-\[\#161b22\]:not(header) {
   background-color: #ffffff;
-  border-color: #d1d9e0;
 }
 
-body.light-theme .bg-\[#0d1117\] {
+body.light-theme .bg-\[\#0d1117\],
+body.light-theme .bg-\[\#0d1117\]\/30,
+body.light-theme .hover\:bg-\[\#1c2128\]:hover {
   background-color: #f6f8fa;
 }
 
-body.light-theme .text-\[#e6edf3\] {
-  color: #1f2328;
+body.light-theme .bg-\[\#21262d\],
+body.light-theme .bg-\[\#30363d\],
+body.light-theme .bg-\[\#1f2937\],
+body.light-theme .hover\:bg-\[\#21262d\]:hover {
+  background-color: #eaeef2;
 }
 
-body.light-theme .text-\[#7d8590\] {
-  color: #656d76;
+body.light-theme .bg-\[\#121d2f\] {
+  background-color: #ddf4ff;
+  border-color: #b6e3ff;
 }
 
-body.light-theme .text-\[#c9d1d9\] {
-  color: #1f2328;
+body.light-theme .bg-\[\#122117\],
+body.light-theme .bg-\[\#1f3d1f\]\/60 {
+  background-color: #dafbe1;
+  border-color: #aceebb;
 }
 
-body.light-theme .text-\[#484f58\] {
-  color: #656d76;
-}
-
-body.light-theme .border-\[#30363d\] {
+body.light-theme article,
+body.light-theme .border-\[\#30363d\],
+body.light-theme .border-\[\#21262d\] {
   border-color: #d1d9e0;
+}
+
+body.light-theme .from-\[\#161b22\] {
+  --tw-gradient-from: #ffffff;
+}
+
+body.light-theme .to-\[\#0d1117\] {
+  --tw-gradient-to: #f6f8fa;
+}
+
+body.light-theme .from-\[\#e6edf3\] {
+  --tw-gradient-from: #1f2328;
+}
+
+body.light-theme .to-\[\#7d8590\] {
+  --tw-gradient-to: #59636e;
+}
+
+body.light-theme .text-\[\#e6edf3\],
+body.light-theme .text-\[\#c9d1d9\],
+body.light-theme .hover\:text-\[\#e6edf3\]:hover {
+  color: #1f2328;
+}
+
+body.light-theme .text-\[\#7d8590\],
+body.light-theme .text-\[\#8b949e\],
+body.light-theme .text-\[\#484f58\] {
+  color: #59636e;
+}
+
+body.light-theme .text-\[\#58a6ff\],
+body.light-theme .text-\[\#a5d6ff\],
+body.light-theme .hover\:text-\[\#58a6ff\]:hover,
+body.light-theme .hover\:text-\[\#79c0ff\]:hover,
+body.light-theme .group:hover .group-hover\:text-\[\#58a6ff\] {
+  color: #0969da;
+}
+
+body.light-theme .text-\[\#3fb950\] {
+  color: #116329;
+}
+
+body.light-theme .text-\[\#f0883e\] {
+  color: #953800;
 }
