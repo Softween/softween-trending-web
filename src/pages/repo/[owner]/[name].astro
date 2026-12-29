@@ -74,7 +74,7 @@ const jsonLd = {
       </a>
     </h1>
     <div class="flex items-center gap-3 text-sm text-[#7d8590] flex-wrap">
-      {repo.language && <span class="bg-[#1f2937] px-2 py-0.5 rounded">{repo.language}</span>}
+      {repo.language && <span class="bg-[#1f2937] text-[#c9d1d9] px-2 py-0.5 rounded">{repo.language}</span>}
       <span>⭐ {formatNumber(repo.stars)}</span>
       <span>🍴 {formatNumber(repo.forks)}</span>
       {repo.period_stars > 0 && <span class="text-[#f0883e] font-semibold">🔥 +{formatNumber(repo.period_stars)} {PERIOD_SINCE[repo.period] ?? repo.period_label}</span>}
