@@ -13,19 +13,19 @@ const tabs = [
   { key: 'monthly', label: 'Aylık', emoji: '📈', activeClass: 'bg-purple-500/15 text-purple-400 border-purple-500/50 shadow-purple-500/10 shadow-sm' },
 ];
 ---
-<div class="flex gap-2 mb-6">
+<div class="flex flex-wrap gap-2 mb-6">
   {tabs.map(tab => {
     const count = counts?.[tab.key as keyof typeof counts];
     return (
       <a
         href={`${baseUrl}?period=${tab.key}`}
-        class={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium border transition-all ${
+        class={`flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-sm font-medium border transition-all ${
           current === tab.key
             ? tab.activeClass
             : 'border-[#30363d] text-[#7d8590] hover:text-[#e6edf3] hover:border-[#484f58] hover:bg-[#21262d]'
         }`}
       >
-        <span>{tab.emoji}</span>
+        <span class="hidden sm:inline">{tab.emoji}</span>
         <span>{tab.label}</span>
         {count !== undefined && (
           <span class={`text-xs px-1.5 py-0.5 rounded-full ${
