@@ -9,6 +9,7 @@ Public Turkish website showing GitHub Trending repos with AI-powered summaries. 
 npm install          # Install dependencies
 npm run dev          # Local dev server
 npm run build        # Build for production
+npm test             # Limits of the subscribe route
 npm run deploy       # Build + deploy to Cloudflare Pages
 
 ## Tech Stack
