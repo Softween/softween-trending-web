@@ -3,25 +3,12 @@ import Layout from '../layouts/Layout.astro';
 import { getWeeklyReport } from '../lib/db';
 
 const db = Astro.locals.runtime.env.DB as D1Database;
-const { snapshots, topRepos } = await getWeeklyReport(db);
+const { snapshots, topRepos, repoCount, languages } = await getWeeklyReport(db);
 
 const pageTitle = 'Haftalık Rapor — GitHub Trending Son 7 Gün | GitHub Trends TR';
 const pageDesc = "GitHub Trending'in son 7 günlük özeti. Haftanın en çok görünen projeleri, dil istatistikleri ve trend analizi.";
 
-// Language stats across the week
-const langCounts: Record<string, number> = {};
-for (const repo of topRepos) {
-  if (repo.language) {
-    langCounts[repo.language] = (langCounts[repo.language] || 0) + repo.appearances;
-  }
-}
-const topLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
-
-// Unique repos across the week (based on full_name)
-const uniqueRepoNames = new Set(topRepos.map(r => r.full_name));
-
-// Total appearances
-const totalAppearances = topRepos.reduce((sum, r) => sum + r.appearances, 0);
+const topLangs = languages.slice(0, 8);
 
 function formatDate(dateStr: string): string {
   const [year, month, day] = dateStr.split('-');
@@ -80,15 +67,15 @@ const langColors: Record<string, string> = {
           <div class="text-[10px] text-[#7d8590] uppercase tracking-wide mt-1">Gün</div>
         </div>
         <div class="bg-[#161b22] border border-[#30363d] rounded-lg p-4 text-center">
-          <div class="text-2xl font-bold text-[#58a6ff]">{uniqueRepoNames.size}</div>
+          <div class="text-2xl font-bold text-[#58a6ff]">{repoCount}</div>
           <div class="text-[10px] text-[#7d8590] uppercase tracking-wide mt-1">Benzersiz Proje</div>
         </div>
         <div class="bg-[#161b22] border border-[#30363d] rounded-lg p-4 text-center">
-          <div class="text-2xl font-bold text-[#f0883e]">{topLangs.length}</div>
+          <div class="text-2xl font-bold text-[#f0883e]">{languages.length}</div>
           <div class="text-[10px] text-[#7d8590] uppercase tracking-wide mt-1">Aktif Dil</div>
         </div>
         <div class="bg-[#161b22] border border-[#30363d] rounded-lg p-4 text-center">
-          <div class="text-2xl font-bold text-green-400">{topLangs[0]?.[0] ?? '-'}</div>
+          <div class="text-2xl font-bold text-green-400">{topLangs[0]?.language ?? '-'}</div>
           <div class="text-[10px] text-[#7d8590] uppercase tracking-wide mt-1">Lider Dil</div>
         </div>
       </div>
@@ -154,8 +141,8 @@ const langColors: Record<string, string> = {
         <div class="bg-[#161b22] border border-[#30363d] rounded-xl p-5">
           <h2 class="text-base font-semibold text-[#e6edf3] mb-4">Haftanın Dil İstatistikleri</h2>
           <div class="space-y-3">
-            {topLangs.map(([lang, count]) => {
-              const maxCount = topLangs[0]?.[1] ?? 1;
+            {topLangs.map(({ language: lang, count }) => {
+              const maxCount = topLangs[0]?.count ?? 1;
               const pct = Math.round((count / maxCount) * 100);
               return (
                 <div class="flex items-center gap-3">

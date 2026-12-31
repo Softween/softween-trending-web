@@ -8,15 +8,16 @@ const db = Astro.locals.runtime.env.DB as D1Database;
 const q = Astro.url.searchParams.get('q')?.trim() ?? '';
 
 let results: ParsedRepo[] = [];
+let total = 0;
 let searched = false;
 
 if (q.length >= 2) {
-  results = await searchRepos(db, q, 30);
+  ({ repos: results, total } = await searchRepos(db, q, 30));
   searched = true;
 }
 
 const pageTitle = q
-  ? `"${q}" için ${results.length} sonuç — GitHub Trends TR`
+  ? `"${q}" için ${total} sonuç — GitHub Trends TR`
   : 'Proje Ara — GitHub Trends TR';
 const pageDesc = 'GitHub trending projelerinde arama yap. Repo adı, açıklama veya Türkçe AI analizine göre filtrele.';
 ---
@@ -67,7 +68,7 @@ const pageDesc = 'GitHub trending projelerinde arama yap. Repo adı, açıklama 
       {results.length > 0 ? (
         <div class="flex items-center gap-2 mb-4">
           <span class="text-sm text-[#7d8590]">
-            <span class="font-semibold text-[#e6edf3]">{results.length}</span> sonuç bulundu
+            <span class="font-semibold text-[#e6edf3]">{total}</span> sonuç bulundu{total > results.length && `, en yeni ${results.length} tanesi listeleniyor`}
           </span>
           <span class="text-[#7d8590] text-xs">— "<span class="text-[#58a6ff]">{q}</span>"</span>
         </div>

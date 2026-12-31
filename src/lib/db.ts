@@ -176,18 +176,21 @@ export async function searchRepos(
   db: D1Database,
   query: string,
   limit: number = 30,
-): Promise<ParsedRepo[]> {
+): Promise<{ repos: ParsedRepo[]; total: number }> {
   const pattern = `%${query}%`;
+  // One row per project, its newest: with MAX() SQLite takes the other columns from that row.
   const result = await db
     .prepare(
-      `SELECT * FROM trending_repos
+      `SELECT *, MAX(created_at) AS newest, COUNT(*) OVER () AS total FROM trending_repos
        WHERE (full_name LIKE ? OR description LIKE ? OR ai_summary LIKE ?)
-       ORDER BY created_at DESC
+       GROUP BY full_name
+       ORDER BY newest DESC
        LIMIT ?`,
     )
     .bind(pattern, pattern, pattern, limit)
-    .all<RepoRow>();
-  return (result.results ?? []).map(parseRepo);
+    .all<RepoRow & { total: number }>();
+  const rows = result.results ?? [];
+  return { repos: rows.map(parseRepo), total: rows[0]?.total ?? 0 };
 }
 
 export async function getTwoSnapshots(
@@ -289,9 +292,15 @@ export async function getBlogPostBySlug(
     .first<BlogPostRow>();
 }
 
-export async function getWeeklyReport(
-  db: D1Database,
-): Promise<{ snapshots: SnapshotRow[]; topRepos: Array<ParsedRepo & { appearances: number }> }> {
+/** The snapshots the weekly report lists; its totals cover exactly these days. */
+const WEEK_SNAPSHOTS = '(SELECT id FROM trending_snapshots ORDER BY date DESC LIMIT 7)';
+
+export async function getWeeklyReport(db: D1Database): Promise<{
+  snapshots: SnapshotRow[];
+  topRepos: Array<ParsedRepo & { appearances: number }>;
+  repoCount: number;
+  languages: Array<{ language: string; count: number }>;
+}> {
   // Get last 7 days of snapshots
   const snapshots = await db
     .prepare('SELECT * FROM trending_snapshots ORDER BY date DESC LIMIT 7')
@@ -301,17 +310,31 @@ export async function getWeeklyReport(
   const topRepos = await db
     .prepare(
       `SELECT r.*, COUNT(*) as appearances FROM trending_repos r
-       JOIN trending_snapshots s ON r.snapshot_id = s.id
-       WHERE s.date >= date('now', '-7 days')
+       WHERE r.snapshot_id IN ${WEEK_SNAPSHOTS}
        GROUP BY r.full_name
        ORDER BY appearances DESC, r.stars DESC
        LIMIT 15`
     )
     .all<RepoRow & { appearances: number }>();
 
+  // Totals come from the whole week, not from the 15 rows above
+  const repoCount = await db
+    .prepare(`SELECT COUNT(DISTINCT full_name) AS n FROM trending_repos WHERE snapshot_id IN ${WEEK_SNAPSHOTS}`)
+    .first<{ n: number }>();
+  const languages = await db
+    .prepare(
+      `SELECT language, COUNT(*) AS count FROM trending_repos
+       WHERE language != '' AND snapshot_id IN ${WEEK_SNAPSHOTS}
+       GROUP BY language
+       ORDER BY count DESC`
+    )
+    .all<{ language: string; count: number }>();
+
   return {
     snapshots: snapshots.results ?? [],
     topRepos: (topRepos.results ?? []).map(row => ({ ...parseRepo(row), appearances: row.appearances })),
+    repoCount: repoCount?.n ?? 0,
+    languages: languages.results ?? [],
   };
 }
 
